@@ -1195,8 +1195,9 @@
         let isApplyingRemoteTheme = false;
 
         window.addEventListener('DOMContentLoaded', () => {
-           
-            fetchProductsFromFirebase();
+            selectedCategoryFilter = 'All';
+searchQuery = '';
+           fetchProductsFromFirebase();
             renderCategoryFilters();
             updateCartDisplay();
             fetchReviewsFromFirebase();
@@ -1622,12 +1623,7 @@
         function fetchProductsFromFirebase() {
             // INSTANT SPEED UP: Load from browser cache immediately if available
             try {
-                const cachedProducts = localStorage.getItem('gosh_cached_products');
-                if (cachedProducts) {
-                    menuProducts = JSON.parse(cachedProducts);
-                    renderProductsGrid();
-                    initSlideshow();
-                }
+                
             } catch (e) {
                 console.warn("Cache load skipped:", e);
             }
@@ -1655,7 +1651,8 @@
                     try {
                         localStorage.setItem('gosh_cached_products', JSON.stringify(menuProducts));
                     } catch (e) {}
-
+                    selectedCategoryFilter = 'All';
+                    searchQuery = '';
                     renderProductsGrid();
                     initSlideshow();
                 }
@@ -2075,9 +2072,10 @@ function optimizeImgUrl(url) {
             const container = document.getElementById('productsGridContainer');
             if (!container) return;
             
-            let itemsToDisplay = selectedCategoryFilter === 'All' 
-                ? menuProducts 
-                : menuProducts.filter(p => p.category === selectedCategoryFilter);
+            const activeFilter = String(selectedCategoryFilter || 'All').trim().toLowerCase();
+let itemsToDisplay = activeFilter === 'all'
+    ? menuProducts
+    : menuProducts.filter(p => String(p.category || '').trim().toLowerCase() === activeFilter);
 
             if (searchQuery) {
                 itemsToDisplay = itemsToDisplay.filter(p => 
@@ -2091,9 +2089,8 @@ function optimizeImgUrl(url) {
                 container.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">No matching items found. Try a different search term!</div>`;
                 return;
             }
-            const productLimit = window.productLimit || 16;
-            const visibleItems = itemsToDisplay.slice(0, productLimit);
-            container.innerHTML = visibleItems.map((product, index) => {
+
+            container.innerHTML = itemsToDisplay.map((product, index) => {
                 const uniqueItemId = product.firestoreId || product.id || `item-${index}`;
                 const hasInventory = product.category !== 'Menu 🍔';
                 const inventoryBadge = hasInventory ? `<span class="text-[10px] text-neonGold font-bold block mb-1">📦 Stock: ${product.inventory ?? 10} available</span>` : '';
