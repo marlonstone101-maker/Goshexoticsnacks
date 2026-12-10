@@ -259,23 +259,158 @@
             height: -webkit-fill-available;
         }
 
-        .tab-3d {
-            perspective: 600px;
-            transform-style: preserve-3d;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 6px 0px rgba(139, 92, 246, 0.5), 0 10px 20px rgba(0, 0, 0, 0.5);
+        /* Frameless Screenshot-Replica Category Tabs with Section Image */
+        .category-tab-tile {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            padding: 6px 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            text-align: center;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            cursor: pointer;
+            box-shadow: none;
+        }
+        .category-tab-tile:hover {
             transform: translateY(-2px);
         }
-        .tab-3d:active {
-            transform: translateY(2px);
-            box-shadow: 0 2px 0px rgba(139, 92, 246, 0.5), 0 5px 10px rgba(0, 0, 0, 0.5);
+        .category-tab-tile.active-category-tab .category-tab-thumb {
+            outline: 2px solid var(--accent-primary);
+            outline-offset: 3px;
         }
-        .tab-3d.active-tab {
-            background: var(--header-gradient);
+        .category-tab-tile.active-category-tab .category-tab-label {
+            color: var(--accent-primary);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+        .category-tab-thumb {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: transparent;
+            border: none;
+            margin-bottom: 8px;
+        }
+        @media (min-width: 640px) {
+            .category-tab-thumb {
+                width: 84px;
+                height: 84px;
+            }
+        }
+
+        /* Mobile-only horizontal scrolling & round button tabs */
+        @media (max-width: 639px) {
+            #categoryFilterButtons {
+                display: flex;
+                flex-direction: row;
+                overflow-x: auto;
+                gap: 12px;
+                padding-bottom: 8px;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+            #categoryFilterButtons::-webkit-scrollbar {
+                display: none;
+            }
+            #categoryFilterButtons .category-tab-tile {
+                flex: 0 0 auto;
+                scroll-snap-align: start;
+                padding: 4px;
+            }
+            #categoryFilterButtons .category-tab-thumb {
+                width: 68px;
+                height: 68px;
+                border-radius: 9999px;
+                object-fit: cover;
+                background: #ffffff;
+                padding: 4px;
+                margin-bottom: 6px;
+                border: 2px solid color-mix(in srgb, var(--accent-primary) 55%, transparent);
+            }
+            #categoryFilterButtons .category-tab-tile.active-category-tab .category-tab-thumb {
+                border-color: var(--accent-primary);
+                outline: 2px solid var(--accent-primary);
+                outline-offset: 2px;
+            }
+        }
+
+        /* Replica Product Card & Slider Card Styling (Theme-Aware) */
+        .replica-product-card {
+            background: var(--bg-card);
+            border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+        }
+        .replica-product-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-primary);
+            box-shadow: 0 12px 26px color-mix(in srgb, var(--accent-primary) 22%, transparent);
+        }
+        .replica-image-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 10px;
+        }
+        .replica-image-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: transform 0.35s ease;
+        }
+        .replica-product-card:hover .replica-image-stage img {
+            transform: scale(1.04);
+        }
+        .replica-pill-new {
+            background: #e5e7eb;
+            color: #111827;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 3px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            display: inline-block;
+        }
+        .replica-pill-soldout {
+            background: #ef4444;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 3px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            display: inline-block;
+        }
+        .replica-pill-discount {
+            background: var(--accent-primary);
             color: #000000;
+            font-size: 10px;
             font-weight: 900;
-            box-shadow: 0 6px 0px rgba(6, 182, 212, 0.8), 0 12px 25px rgba(217, 70, 239, 0.4);
-            transform: translateY(-4px) scale(1.03);
+            letter-spacing: 0.03em;
+            padding: 3px 8px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            line-height: 1.1;
+            display: inline-block;
         }
 
         @keyframes float {
@@ -415,6 +550,23 @@
             </div>
         </header>
 
+        <!-- Search Bar Directly Under Header -->
+        <div class="max-w-3xl mx-auto px-3 sm:px-6 lg:px-8 pt-3 pb-2 relative z-30">
+            <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none" style="color: var(--accent-primary);">
+                    <i class="fas fa-search text-sm sm:text-base"></i>
+                </span>
+                <input 
+                    type="text" 
+                    id="productSearchInput" 
+                    oninput="filterProductsBySearch()" 
+                    placeholder="Search viral snacks, hoodies, bags, shoes, gifts..." 
+                    class="w-full bg-darkCard/95 border-2 rounded-xl sm:rounded-2xl pl-10 pr-4 py-2.5 sm:py-3 text-xs sm:text-sm text-white placeholder-gray-400 shadow-lg focus:outline-none transition-all"
+                    style="border-color: var(--accent-primary);"
+                >
+            </div>
+        </div>
+
         <!-- Hero Section -->
         <section id="hero" class="relative py-12 lg:py-20 overflow-hidden">
             <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
@@ -451,42 +603,47 @@
                     </div>
                 </div>
 
-                <!-- Product Showcase Slideshow -->
+                <!-- Product Showcase Slideshow (Replica Card Layout with Theme Colors) -->
                 <div class="lg:col-span-6 relative">
-                    <div class="glass-card rounded-3xl p-5 sm:p-6 relative z-10 border-2 shadow-2xl" style="border-color: var(--accent-primary);">
-                        <div class="flex justify-between items-center mb-4">
-                            <span class="font-black px-3 py-1 rounded-full text-xs uppercase tracking-wider border" style="background: rgba(0,0,0,0.4); color: var(--accent-primary); border-color: var(--accent-primary);">
+                    <div class="rounded-2xl p-4 sm:p-5 relative z-10 border shadow-2xl" style="background: var(--bg-card); border-color: color-mix(in srgb, var(--accent-primary) 40%, transparent);">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="font-black px-3 py-1 rounded text-xs uppercase tracking-wider" style="background: color-mix(in srgb, var(--accent-primary) 18%, transparent); color: var(--accent-primary);">
                                 🌟 Featured Showcase
                             </span>
-                            <span id="slideshowCounter" class="text-xs text-neonGold font-bold">1 / 4</span>
+                            <span id="slideshowCounter" class="text-xs font-extrabold" style="color: var(--accent-primary);">1 / 4</span>
                         </div>
 
-                        <div class="relative overflow-hidden rounded-2xl mb-4 group aspect-[4/3] sm:aspect-[16/10]">
+                        <div class="relative overflow-hidden rounded-xl mb-3 group aspect-square sm:aspect-[4/3] bg-white p-3">
                             <div id="heroSlidesWrapper" class="w-full h-full flex transition-transform duration-500 ease-out"></div>
 
-                            <button onclick="prevSlide()" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/60 text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors border border-white/20">
+                            <div class="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5 pointer-events-none">
+                                <span id="slideBadgeTag" class="replica-pill-new">NEW</span>
+                                <span id="slideStockTag" class="hidden replica-pill-soldout">SOLD OUT</span>
+                            </div>
+
+                            <button type="button" onclick="prevSlide()" class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-black text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors border border-white/20 z-10">
                                 <i class="fas fa-chevron-left text-xs"></i>
                             </button>
-                            <button onclick="nextSlide()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/60 text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors border border-white/20">
+                            <button type="button" onclick="nextSlide()" class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/75 hover:bg-black text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors border border-white/20 z-10">
                                 <i class="fas fa-chevron-right text-xs"></i>
                             </button>
                         </div>
 
-                        <div class="space-y-2 mb-4 px-1">
-                            <div class="flex justify-between items-start gap-2">
-                                <div>
-                                    <h3 id="slideTitle" class="text-lg sm:text-xl font-extrabold text-white">Loading Showcase...</h3>
-                                    <p id="slideCategory" class="text-xs font-medium mt-0.5" style="color: var(--accent-primary);">Explore our viral collection</p>
+                        <div class="space-y-2 mb-4 px-0.5">
+                            <div class="flex justify-between items-start gap-3">
+                                <div class="min-w-0">
+                                    <h3 id="slideTitle" class="text-sm sm:text-base font-extrabold uppercase tracking-wide leading-snug break-words" style="color: var(--text-main);">Loading Showcase...</h3>
+                                    <p id="slideCategory" class="text-[11px] font-semibold mt-0.5 opacity-80" style="color: var(--accent-primary);">Explore our viral collection</p>
                                 </div>
-                                <div id="slidePriceContainer" class="text-right">
-                                    <span id="slidePrice" class="text-lg sm:text-xl font-black text-neonGold shrink-0">$0 JMD</span>
+                                <div id="slidePriceContainer" class="text-right shrink-0">
+                                    <span id="slidePrice" class="text-sm sm:text-base font-extrabold" style="color: var(--text-main);">$0.00 JMD</span>
                                 </div>
                             </div>
-                            <p id="slideDescription" class="text-xs text-gray-300 leading-relaxed bg-darkBg/60 p-2.5 rounded-xl border border-gray-800 line-clamp-2">Loading description...</p>
+                            <p id="slideDescription" class="text-xs leading-relaxed opacity-85 line-clamp-2" style="color: var(--text-main);">Loading description...</p>
                         </div>
 
-                        <button id="slideAddBtn" onclick="addCurrentSlideToCart()" class="w-full text-black font-extrabold py-3.5 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg text-sm uppercase tracking-wider" style="background: var(--header-gradient);">
-                            <i class="fas fa-cart-plus"></i>
+                        <button id="slideAddBtn" onclick="addCurrentSlideToCart()" class="w-full text-black font-extrabold py-3 rounded-xl transition-all flex items-center justify-center gap-2 shadow-lg text-xs sm:text-sm uppercase tracking-wider hover:opacity-95" style="background: var(--header-gradient);">
+                            <i class="fas fa-shopping-bag"></i>
                             <span>Add Featured Item To Cart</span>
                         </button>
                     </div>
@@ -505,25 +662,11 @@
                 </p>
             </div>
 
-            <div class="max-w-xl mx-auto mb-8 px-2">
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none" style="color: var(--accent-primary);">
-                        <i class="fas fa-search text-base"></i>
-                    </span>
-                    <input 
-                        type="text" 
-                        id="productSearchInput" 
-                        oninput="filterProductsBySearch()" 
-                        placeholder="Search viral snacks, hoodies, bags, shoes, gifts..." 
-                        class="w-full bg-darkCard/95 border-2 rounded-2xl pl-11 pr-4 py-3.5 text-sm sm:text-base text-white placeholder-gray-400 shadow-xl focus:outline-none transition-all"
-                        style="border-color: var(--accent-primary);"
-                    >
-                </div>
-            </div>
+            <!-- Frameless Category Tabs with Section Image & Instant Jump to Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-x-3 gap-y-6 mb-12 px-1 sm:px-2" id="categoryFilterButtons"></div>
 
-            <div class="flex flex-wrap justify-center gap-3 sm:gap-4 mb-12 px-2" id="categoryFilterButtons"></div>
-
-            <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6" id="productsGridContainer"></div>
+            <!-- Product Cards Grid (Replica Style with Theme Colors) -->
+            <div id="productsGridAnchor" class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5" id="productsGridContainer"></div>
         </section>
 
         <!-- Interactive Gift Card Vault Section -->
@@ -1228,8 +1371,8 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             selectedCategoryFilter = 'All';
-searchQuery = '';
-           fetchProductsFromFirebase();
+            searchQuery = '';
+            fetchProductsFromFirebase();
             renderCategoryFilters();
             updateCartDisplay();
             fetchReviewsFromFirebase();
@@ -1420,8 +1563,8 @@ searchQuery = '';
             if (!wrapper) return;
             const slideItems = getFeaturedSlides();
             wrapper.innerHTML = slideItems.map(p => `
-                <div class="w-full h-full shrink-0">
-                    <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover cursor-pointer" onclick="openLightbox('${p.image}')">
+                <div class="w-full h-full shrink-0 flex items-center justify-center bg-white">
+                    <img src="${optimizeImgUrl(p.image)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-contain cursor-pointer" onclick="openLightbox('${escapeHtml(p.image)}')">
                 </div>
             `).join('');
         }
@@ -1443,23 +1586,36 @@ searchQuery = '';
             const priceContainerEl = document.getElementById('slidePriceContainer');
             const descEl = document.getElementById('slideDescription');
             const counterEl = document.getElementById('slideshowCounter');
+            const badgeTagEl = document.getElementById('slideBadgeTag');
+            const stockTagEl = document.getElementById('slideStockTag');
 
             if (titleEl) titleEl.innerText = current.name;
-            if (catEl) catEl.innerText = current.category + ' • ' + current.badge;
-            
+            if (catEl) catEl.innerText = current.category;
+            if (badgeTagEl) badgeTagEl.innerText = current.badge || 'NEW';
+
+            if (stockTagEl) {
+                const isSoldOut = current.available === false || (current.category !== 'Menu 🍔' && Number(current.inventory ?? 10) <= 0);
+                if (isSoldOut) {
+                    stockTagEl.classList.remove('hidden');
+                    stockTagEl.innerText = 'SOLD OUT';
+                } else {
+                    stockTagEl.classList.add('hidden');
+                }
+            }
+
             const disc = parseFloat(current.discount) || 0;
             if (priceContainerEl) {
                 if (disc > 0) {
                     const finalPrice = Math.round(current.price * (1 - disc / 100));
                     priceContainerEl.innerHTML = `
-                        <div class="flex items-center gap-2 justify-end">
-                            <span class="text-xs line-through text-gray-400">$${current.price.toLocaleString()} JMD</span>
-                            <span class="text-xs bg-red-500 text-white font-extrabold px-2 py-0.5 rounded-full">-${disc}%</span>
+                        <div class="flex items-center gap-1.5 justify-end">
+                            <span class="text-[11px] line-through opacity-60">$${Number(current.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} JMD</span>
+                            <span class="replica-pill-discount">-${disc}%</span>
                         </div>
-                        <span class="text-lg sm:text-xl font-black text-neonGold shrink-0">$${finalPrice.toLocaleString()} JMD</span>
+                        <span class="text-sm sm:text-base font-extrabold shrink-0" style="color: var(--text-main);">$${Number(finalPrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} JMD</span>
                     `;
                 } else {
-                    priceContainerEl.innerHTML = `<span id="slidePrice" class="text-lg sm:text-xl font-black text-neonGold shrink-0">$${current.price.toLocaleString()} JMD</span>`;
+                    priceContainerEl.innerHTML = `<span id="slidePrice" class="text-sm sm:text-base font-extrabold shrink-0" style="color: var(--text-main);">$${Number(current.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} JMD</span>`;
                 }
             }
 
@@ -1595,8 +1751,8 @@ searchQuery = '';
             }
 
             modalContent.innerHTML = `
-                <div class="relative overflow-hidden rounded-2xl mb-4 border shadow-xl aspect-[4/3] sm:aspect-[16/10] bg-black/60 cursor-pointer" style="border-color: var(--accent-primary);" onclick="openLightbox('${product.image}')" title="Click to view full image">
-                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                <div class="relative overflow-hidden rounded-2xl mb-4 border shadow-xl aspect-[4/3] sm:aspect-[16/10] bg-white cursor-pointer" style="border-color: var(--accent-primary);" onclick="openLightbox('${product.image}')" title="Click to view full image">
+                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-contain hover:scale-105 transition-transform duration-500">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none"></div>
                     <span class="absolute bottom-3 left-3 bg-black/80 backdrop-blur-md font-bold text-xs px-3 py-1 rounded-full border" style="color: var(--accent-primary); border-color: var(--accent-primary);">
                         🔍 Tap image to zoom
@@ -1653,17 +1809,16 @@ searchQuery = '';
         }
 
         function fetchProductsFromFirebase() {
-            // INSTANT SPEED UP: Load from browser cache immediately if available
             try {
                 
             } catch (e) {
                 console.warn("Cache load skipped:", e);
             }
 
-            // Safety timeout: If Firebase takes longer than 3 seconds, stop loading and show fallback UI
             const loadTimeout = setTimeout(() => {
                 if (!window.productsLoaded && menuProducts.length === 0) {
                     console.warn("Firebase connection timed out. Loading fallback UI.");
+                    renderCategoryFilters();
                     renderProductsGrid();
                 }
             }, 6000);
@@ -1679,12 +1834,12 @@ searchQuery = '';
 
                 if (freshProducts.length > 0) {
                     menuProducts = freshProducts;
-                    // Cache locally for instant loading on next visit
                     try {
                         localStorage.setItem('gosh_cached_products', JSON.stringify(menuProducts));
                     } catch (e) {}
                     selectedCategoryFilter = 'All';
                     searchQuery = '';
+                    renderCategoryFilters();
                     renderProductsGrid();
                     initSlideshow();
                 }
@@ -1697,10 +1852,12 @@ searchQuery = '';
                 clearTimeout(loadTimeout);
                 console.error("Error fetching from Firebase Firestore:", error);
                 if (menuProducts.length === 0) {
+                    renderCategoryFilters();
                     renderProductsGrid();
                 }
             });
         }
+
        function triggerHiddenAdmin() {
   const isUnlocked = false;
 
@@ -2066,26 +2223,60 @@ searchQuery = '';
             }
         }
 
+        function getCategorySectionImage(category) {
+            if (!Array.isArray(menuProducts) || menuProducts.length === 0) {
+                return 'logo.png';
+            }
+            if (category === 'All') {
+                const firstWithImg = menuProducts.find(p => p && p.image);
+                return firstWithImg ? firstWithImg.image : 'logo.png';
+            }
+            const target = String(category).trim().toLowerCase();
+            const match = menuProducts.find(p => p && p.image && String(p.category || '').trim().toLowerCase() === target);
+            if (match) return match.image;
+
+            const fallbackWithImg = menuProducts.find(p => p && p.image);
+            return fallbackWithImg ? fallbackWithImg.image : 'logo.png';
+        }
+
         function renderCategoryFilters() {
-            const categories = ['All', 'Clothing 👕', 'Footwear 👟', 'Bags 👜', 'Cosmetics 🕶️', 'Groceries 🥦', 'Gifts 💄', 'Menu 🍔'];
+            const categories = [
+                { value: 'All', label: 'All' },
+                { value: 'Clothing 👕', label: 'Clothing' },
+                { value: 'Footwear 👟', label: 'Footwear' },
+                { value: 'Bags 👜', label: 'Bags' },
+                { value: 'Cosmetics 🕶️', label: 'Cosmetics' },
+                { value: 'Groceries 🥦', label: 'Groceries' },
+                { value: 'Gifts 💄', label: 'Gifts' },
+                { value: 'Menu 🍔', label: 'Menu' }
+            ];
             const container = document.getElementById('categoryFilterButtons');
             if (!container) return;
 
-            container.innerHTML = categories.map(cat => `
-                <button 
-                    onclick="filterMenuCategory('${cat}')"
-                    class="tab-3d px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold transition-all duration-300 ${selectedCategoryFilter === cat ? 'active-tab' : 'glass-card text-gray-200'}"
-                    style="border-color: var(--accent-primary);"
-                >
-                    ${cat}
-                </button>
-            `).join('');
+            container.innerHTML = categories.map(cat => {
+                const isActive = String(selectedCategoryFilter).trim().toLowerCase() === cat.value.toLowerCase();
+                const thumbSrc = optimizeImgUrl(getCategorySectionImage(cat.value));
+                return `
+                    <button
+                        type="button"
+                        onclick="filterMenuCategory('${escapeHtml(cat.value)}')"
+                        class="category-tab-tile ${isActive ? 'active-category-tab' : ''}"
+                    >
+                        <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(cat.label)}" loading="lazy" class="category-tab-thumb">
+                        <span class="category-tab-label text-xs sm:text-sm font-semibold leading-snug" style="color: var(--text-main);">${escapeHtml(cat.label)}</span>
+                    </button>
+                `;
+            }).join('');
         }
 
         function filterMenuCategory(category) {
             selectedCategoryFilter = category;
             renderCategoryFilters();
             renderProductsGrid();
+            const gridEl = document.getElementById('productsGridAnchor');
+            if (gridEl) {
+                gridEl.scrollIntoView({ behavior: 'auto', block: 'start' });
+            }
         }
 
         function filterProductsBySearch() {
@@ -2093,21 +2284,23 @@ searchQuery = '';
             searchQuery = input ? input.value.toLowerCase().trim() : '';
             renderProductsGrid();
         }
-function optimizeImgUrl(url) {
-  if (!url || typeof url !== 'string') return '';
-  if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
-    return url.replace('/upload/', '/upload/f_auto,q_auto,w_500/');
-  }
-  return url;
-}
+
+        function optimizeImgUrl(url) {
+            if (!url || typeof url !== 'string') return '';
+            if (url.includes('res.cloudinary.com') && url.includes('/upload/')) {
+                return url.replace('/upload/', '/upload/f_auto,q_auto,w_500/');
+            }
+            return url;
+        }
+
         function renderProductsGrid() {
-            const container = document.getElementById('productsGridContainer');
+            const container = document.getElementById('productsGridAnchor');
             if (!container) return;
             
             const activeFilter = String(selectedCategoryFilter || 'All').trim().toLowerCase();
-let itemsToDisplay = activeFilter === 'all'
-    ? menuProducts
-    : menuProducts.filter(p => String(p.category || '').trim().toLowerCase() === activeFilter);
+            let itemsToDisplay = activeFilter === 'all'
+                ? menuProducts
+                : menuProducts.filter(p => String(p.category || '').trim().toLowerCase() === activeFilter);
 
             if (searchQuery) {
                 itemsToDisplay = itemsToDisplay.filter(p => 
@@ -2124,50 +2317,39 @@ let itemsToDisplay = activeFilter === 'all'
 
             container.innerHTML = itemsToDisplay.map((product, index) => {
                 const uniqueItemId = product.firestoreId || product.id || `item-${index}`;
-                const hasInventory = product.category !== 'Menu 🍔';
-                const inventoryBadge = hasInventory ? `<span class="text-[10px] text-neonGold font-bold block mb-1">📦 Stock: ${product.inventory ?? 10} available</span>` : '';
-
                 const disc = parseFloat(product.discount) || 0;
                 const finalPrice = disc > 0 ? Math.round(product.price * (1 - disc / 100)) : product.price;
+                const isSoldOut = product.available === false || (product.category !== 'Menu 🍔' && Number(product.inventory ?? 10) <= 0);
 
-                let priceCardHTML = `<span class="text-base sm:text-xl font-black text-neonGold">$${finalPrice.toLocaleString()} JMD</span>`;
+                let priceCardHTML = `<span class="text-xs sm:text-sm font-extrabold" style="color: var(--text-main);">$${Number(finalPrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} JMD</span>`;
                 if (disc > 0) {
                     priceCardHTML = `
-                        <div class="text-right">
-                            <div class="flex items-center gap-1.5 justify-end">
-                                <span class="text-[11px] line-through text-gray-400">$${product.price.toLocaleString()} JMD</span>
-                                <span class="text-[10px] bg-red-500 text-white font-extrabold px-1.5 py-0.2 rounded">-${disc}%</span>
-                            </div>
-                            <span class="text-base sm:text-xl font-black text-neonGold">$${finalPrice.toLocaleString()} JMD</span>
+                        <div class="flex flex-wrap items-baseline gap-2">
+                            <span class="text-xs sm:text-sm font-extrabold" style="color: var(--text-main);">$${Number(finalPrice).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} JMD</span>
+                            <span class="text-[11px] line-through opacity-60" style="color: var(--text-main);">$${Number(product.price).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
                         </div>
                     `;
                 }
 
                 return `
-                <div class="glass-card rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 border transition-all flex flex-col justify-between ${!product.available ? 'opacity-60 grayscale' : ''}" style="border-color: var(--accent-primary);">
+                <div class="replica-product-card ${isSoldOut ? 'opacity-85' : ''}">
                     <div>
-                        <div class="relative aspect-square[4/3] mb-3 overflow-hidden rounded-xl sm:rounded-2xl cursor-pointer" onclick="openLightbox('${product.image}')" title="Click to view full image">
-                            <img src="${optimizeImgUrl(product.image)}" alt="${product.name}" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${index === 0 ? 'high' : 'auto'}" class="..." />
-                            <span class="absolute top-2 left-2 bg-black/85 backdrop-blur-md font-bold text-[9px] sm:text-[10px] px-2.5 py-0.5 sm:py-1 rounded-full border" style="color: var(--accent-primary); border-color: var(--accent-primary);">
-                                ${product.badge}
-                            </span>
-                            ${disc > 0 ? `<span class="absolute top-2 right-2 bg-red-600 text-white font-black text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full shadow-lg animate-pulse">🔥 ${disc}% OFF</span>` : ''}
-                            ${!product.available ? '<span class="absolute inset-0 bg-black/70 flex items-center justify-center text-red-400 font-black text-xs sm:text-sm uppercase tracking-wider">Out of Stock</span>' : ''}
+                        <div class="replica-image-stage cursor-pointer" onclick="openProductModal('${escapeHtml(uniqueItemId)}')" title="${escapeHtml(product.name)}">
+                            <img src="${escapeHtml(optimizeImgUrl(product.image))}" alt="${escapeHtml(product.name)}" loading="${index < 4 ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${index === 0 ? 'high' : 'auto'}">
+                            <div class="absolute top-2.5 left-2.5 flex flex-col items-start gap-1.5 pointer-events-none">
+                                <span class="replica-pill-new">${escapeHtml(product.badge || 'NEW')}</span>
+                                ${isSoldOut ? `<span class="replica-pill-soldout">SOLD OUT</span>` : ''}
+                                ${disc > 0 ? `<span class="replica-pill-discount">-${disc}% OFF</span>` : ''}
+                            </div>
                         </div>
-                        <div onclick="openProductModal('${uniqueItemId}')" class="cursor-pointer">
-                            <h3 class="text-sm sm:text-lg font-extrabold text-white mb-1 leading-snug break-words">${product.name}</h3>
-                            <p class="text-[11px] sm:text-xs text-gray-400 mb-2 line-clamp-2 leading-relaxed">${product.description}</p>
-                            ${inventoryBadge}
+
+                        <div onclick="openProductModal('${escapeHtml(uniqueItemId)}')" class="p-3.5 sm:p-4 cursor-pointer space-y-1.5">
+                            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide leading-snug break-words" style="color: var(--text-main);">${escapeHtml(product.name)}</h3>
+                            <div class="pt-0.5">${priceCardHTML}</div>
+                            <p class="text-[11px] sm:text-xs font-semibold pt-1" style="color: var(--accent-primary);">
+                                ${isSoldOut ? 'Currently sold out' : (product.category === 'Menu 🍔' ? 'Made fresh to order' : `Stock: ${product.inventory ?? 10} available`)}
+                            </p>
                         </div>
-                    </div>
-                    <div>
-                        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-3 gap-0.5 sm:gap-0 cursor-pointer" onclick="openProductModal('${uniqueItemId}')">
-                            <span class="text-[10px] sm:text-xs font-bold text-gray-400">Price:</span>
-                            ${priceCardHTML}
-                        </div>
-                        <button onclick="openProductModal('${uniqueItemId}')" ${!product.available ? 'disabled' : ''} class="w-full ${product.available ? 'bg-darkCard text-white hover:opacity-80' : 'bg-gray-800 text-gray-500 cursor-not-allowed'} border font-bold py-2 sm:py-2.5 px-2 rounded-xl transition-all flex items-center justify-center gap-1.5 text-[11px] sm:text-xs text-center cursor-pointer" style="border-color: var(--accent-primary);">
-                            <i class="fas fa-plus"></i> <span class="truncate">${product.available ? 'Select Options' : 'Unavailable'}</span>
-                        </button>
                     </div>
                 </div>
             `;
